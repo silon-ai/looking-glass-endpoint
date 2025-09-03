@@ -1,22 +1,31 @@
 # Looking Glass Demo Backend
 
 A minimal FastAPI server that accepts forwarded form requests and returns candidate answers.
+This is what the engineer needs to setup to start using looking-glass.
+
+Here, we have a minimal example that connects an MCP server to a Postgres database with our data entities.
+1. LookingGlass forwards a form request to the demo server, containing the form schema and the reference entity.
+1. The FastAPI server kicks off an agent request, specifying the response schema as the form field schema, and adding the MCP server as a tool.
+1. The MCP serves requests from the LLM to the Postgres database (behind ngrok/reverse proxy).
+1. The agent responds to LookingGlass with the candidate answers. 
+1. LookingGlass forwards them back to the extension.
 
 ## Run
 
 ```bash
 cd demo
-uv run uvicorn app.main:app --reload --port 8010 --host 0.0.0.0
+uv run uvicorn app.main:app --reload --port 8020 --host 0.0.0.0
+uv run postgres-mcp "<POSTGRES_CONNECTION_STRING>" --sse-port 8021 --transport sse
 ```
 
-Health check: `GET http://localhost:8010/health`
+Health check: `GET http://localhost:8020/health`
 
 ## Connect the main backend
 
 Set the backend to forward to this demo server by exporting:
 
 ```bash
-export CLIENT_BACKEND_URL="http://localhost:8010/"
+export CLIENT_BACKEND_URL="http://localhost:8020/"
 ```
 
 Then create a filing from the main backend; it will POST the form payload here and store the returned candidate answers.
