@@ -32,9 +32,9 @@ def health() -> Dict[str, str]:
 
 @app.post("/")
 def respond(payload: ForwardPayload) -> Dict[str, Any]:
-    print(payload)
     answers = get_answers(
         backend_selector=payload.backend_selector, form_schema=payload.form_schema
     )
+    print(answers)
 
     return answers

@@ -53,6 +53,7 @@ def get_answers(*, backend_selector: dict, form_schema: Any) -> dict:
         },
     )
 
-    answers = resp.output_text
+    answers_text = resp.output_text
+    answers = json.loads(answers_text)
 
-    return json.loads(answers)
+    return answers
