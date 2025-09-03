@@ -1,0 +1,58 @@
+import json
+from typing import Any, Dict
+
+import os
+from supabase import create_client, Client
+from openai import OpenAI
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+url: str = os.environ.get("SUPABASE_URL")
+key: str = os.environ.get("SUPABASE_KEY")
+supabase: Client = create_client(url, key)
+
+
+def get_answers(*, backend_selector: dict, form_schema: Any) -> dict:
+    answers: Dict[str, Any] = {}
+
+    # Your server URL (replace with your actual URL)
+    url = "https://401ce4096238.ngrok-free.app"
+
+    client = OpenAI()
+
+    resp = client.responses.create(
+        model="gpt-5-mini",
+        tools=[
+            {
+                "type": "mcp",
+                "server_label": "supabase",
+                "server_url": f"{url}/sse",
+                "require_approval": "never",
+            },
+        ],
+        input=f"""
+        Retrieve the values for the fields from the supabase database.
+        
+        You are trying to fill out a form with the following schema:
+        {form_schema}
+        
+        The database contains a lot of information with many different users' data. You should only retrieve the user data that match the backend selector:
+        {backend_selector}
+
+        Return the values in the same schema as the form schema.
+        """,
+        text={
+            "format": {
+                "type": "json_schema",
+                "name": "answers",
+                "strict": True,
+                "schema": form_schema,
+            }
+        },
+    )
+
+    answers = resp.output_text
+
+    return json.loads(answers)
