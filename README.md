@@ -15,7 +15,7 @@ Here, we have a minimal example that connects an MCP server to a Postgres databa
 ```bash
 cd demo
 uv run uvicorn app.main:app --reload --port 8020 --host 0.0.0.0
-uv run postgres-mcp "<POSTGRES_CONNECTION_STRING>" --sse-port 8021 --transport sse
+uv run postgres-mcp "<POSTGRES_CONNECTION_STRING>" --sse-port 8021 --transport sse --access-mode restricted
 ```
 
 Health check: `GET http://localhost:8020/health`

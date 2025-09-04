@@ -35,6 +35,4 @@ def respond(payload: ForwardPayload) -> Dict[str, Any]:
     answers = get_answers(
         backend_selector=payload.backend_selector, form_schema=payload.form_schema
     )
-    print(answers)
-
     return answers

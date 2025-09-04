@@ -41,6 +41,8 @@ def get_answers(*, backend_selector: dict, form_schema: Any) -> dict:
         The database contains a lot of information with many different users' data. You should only retrieve the user data that match the backend selector:
         {backend_selector}
 
+        You ONLY should look in tables with the prefix "demo_".
+
         Return the values in the same schema as the form schema.
         """,
         text={
