@@ -4,7 +4,7 @@ A minimal FastAPI server that accepts forwarded form requests and returns candid
 This is what the engineer needs to setup to start using looking-glass.
 
 Here, we have a minimal example that connects an MCP server to a Postgres database with our data entities.
-1. LookingGlass forwards a form request to the demo server, containing the form schema and the reference entity.
+1. LookingGlass forwards a form request to the demo server, containing the form schema and the task identifier.
 1. The FastAPI server kicks off an agent request, specifying the response schema as the form field schema, and adding the MCP server as a tool.
 1. The MCP serves requests from the LLM to the Postgres database (behind ngrok/reverse proxy).
 1. The agent responds to LookingGlass with the candidate answers. 
@@ -29,18 +29,21 @@ Set the backend to forward to this demo server by exporting:
 
 ```bash
 export CLIENT_BACKEND_URL="http://localhost:8020/"
+export CLIENT_START_URL="http://localhost:8020/start"
 ```
 
 Then create a filing from the main backend; it will POST the form payload here and store the returned candidate answers.
 
 ## Response shape
 
+### Candidate answers
+
 The endpoint `POST /` accepts:
 
 ```json
 {
   "form_id": 1,
-  "backend_selector": {},
+  "task_id": "TASK-12345",
   "fields": [{
     "id": 1,
     "name": "first_name",
@@ -51,4 +54,17 @@ The endpoint `POST /` accepts:
 }
 ```
 
-It returns a dictionary of candidate answers keyed by field `id` (if present) otherwise by `name`/`label`. 
+It returns a dictionary of candidate answers keyed by field `id` (if present) otherwise by `name`/`label`.
+
+### Supplemental information
+
+The endpoint `POST /start` accepts:
+
+```json
+{
+  "task_id": "TASK-12345",
+  "session_id": "SESSION-0001"
+}
+```
+
+It returns JSON payloads that include a `supplemental_information` object keyed by human-friendly labels.

@@ -1,5 +1,5 @@
 import json
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 import os
 from supabase import create_client, Client
@@ -14,8 +14,10 @@ key: str = os.environ.get("SUPABASE_KEY")
 supabase: Client = create_client(url, key)
 
 
-def get_answers(*, backend_selector: dict, form_schema: Any) -> dict:
+def get_answers(*, task_id: Optional[str], form_schema: Any) -> dict:
     answers: Dict[str, Any] = {}
+
+    task_label = task_id or "UNKNOWN"
 
     # Your server URL (replace with your actual URL)
     url = "https://0c5dc9c6f332.ngrok-free.app"
@@ -38,8 +40,7 @@ def get_answers(*, backend_selector: dict, form_schema: Any) -> dict:
         You are trying to fill out a form with the following schema:
         {form_schema}
         
-        The database contains a lot of information with many different users' data. You should only retrieve the user data that match the backend selector:
-        {backend_selector}
+        The database contains a lot of information with many different users' data. You should only retrieve the records associated with the task id "{task_label}".
 
         You ONLY should look in tables with the prefix "demo_".
 
