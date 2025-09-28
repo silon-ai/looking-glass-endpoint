@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import os
 from typing import Any, Dict, List, Optional
 
 from fastapi import FastAPI
 from pydantic import BaseModel
+from supabase import create_client, Client
 
 from app.agent import get_answers
 
@@ -30,23 +32,20 @@ class StartPayload(BaseModel):
     session_id: str
 
 
-MOCK_SUPPLEMENTAL: Dict[str, Dict[str, str]] = {
-    "TASK-12345": {
-        "Name": "Alex Rivera",
-        "Phone number": "(415) 555-0130",
-        "Member ID": "LG-00987",
-        "Date of Birth": "1991-04-15",
-        "University": "Harvard University",
-    }
-}
-
-
 def get_supplemental_info(task_id: str) -> Dict[str, str]:
+    supabase: Client = create_client(
+        os.getenv("SUPABASE_URL"),
+        os.getenv("SUPABASE_KEY"),
+    )
     default = {
         "Task": task_id,
         "Notes": "No supplemental information stored for this task.",
     }
-    return MOCK_SUPPLEMENTAL.get(task_id, default)
+    
+    results = supabase.table("demo_provider_info").select("*").eq("task_id", task_id).execute()
+    if results.data:
+        return results.data[0]
+    return default
 
 
 @app.get("/health")
