@@ -42,7 +42,7 @@ The endpoint `POST /` accepts:
 
 ```json
 {
-  "form_id": 1,
+  "page_id": 1,
   "task_id": "TASK-12345",
   "fields": [{
     "id": 1,

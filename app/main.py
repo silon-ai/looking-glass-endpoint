@@ -22,7 +22,7 @@ class FieldIn(BaseModel):
 
 
 class ForwardPayload(BaseModel):
-    form_id: int
+    page_id: int
     task_id: Optional[str] = None
     form_schema: Any
 
