@@ -58,12 +58,19 @@ def respond(payload: ForwardPayload) -> Dict[str, Any]:
     answers = get_answers(task_id=payload.task_id, form_schema=payload.form_schema)
     return answers
 
+def get_task_eval_labels(task_id: str) -> List[str]:
+    # just set default ones for now
+    return ["healthfirst"]
 
 @app.post("/start")
 def start(payload: StartPayload) -> Dict[str, Any]:
     supplemental = get_supplemental_info(payload.task_id)
+
+    # get which task eval labels should apply given the task id
+    task_eval_labels = get_task_eval_labels(payload.task_id)
     return {
         "task_id": payload.task_id,
         "session_id": payload.session_id,
         "supplemental_information": supplemental,
+        "task_labels": task_eval_labels,
     }
