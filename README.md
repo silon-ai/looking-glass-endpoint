@@ -67,4 +67,17 @@ The endpoint `POST /start` accepts:
 }
 ```
 
-It returns JSON payloads that include a `supplemental_information` object keyed by human-friendly labels.
+It returns JSON with a `supplemental_information` object keyed by human-friendly labels, and a `task_labels` array to tag the task for evaluations and filtering.
+
+Example response:
+
+```json
+{
+  "session_id": "SESSION-0001",
+  "supplemental_information": {
+    "Customer": "Jane Doe",
+    "DOB": "1990-04-12"
+  },
+  "task_labels": ["priority:high", "product:loans"]
+}
+```
