@@ -15,9 +15,8 @@ Here, we have a minimal example that connects an MCP server to a Postgres databa
 ```bash
 cd demo
 uv run uvicorn app.main:app --reload --port 8020 --host 0.0.0.0
-uv run postgres-mcp "<POSTGRES_CONNECTION_STRING>" --sse-port 8021 --transport sse --access-mode restricted
 docker run -p 8021:8000 \
-  -e DATABASE_URI=postgresql://postgres.xloqhvkhmxavvdssxtqr:an9R4ALlcf2w6eoY@aws-1-us-east-2.pooler.supabase.com:6543/postgres \
+  -e DATABASE_URI=<POSTGRES_CONNECTION_STRING> \
   crystaldba/postgres-mcp --access-mode=unrestricted --transport=sse
 ```
 
