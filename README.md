@@ -20,18 +20,14 @@ docker run -p 8021:8000 \
   crystaldba/postgres-mcp --access-mode=unrestricted --transport=sse
 ```
 
-Health check: `GET http://localhost:8020/health`
-
 ## Connect the main backend
 
-Set the backend to forward to this demo server by exporting:
+Use ngrok to make the demo app and the MCP server public.
 
 ```bash
-export CLIENT_BACKEND_URL="http://localhost:8020/"
-export CLIENT_START_URL="http://localhost:8020/start"
+ngrok http 8020
+ngrok http 8021
 ```
-
-Then create a filing from the main backend; it will POST the form payload here and store the returned candidate answers.
 
 ## Response shape
 
