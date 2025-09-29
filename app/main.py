@@ -55,7 +55,12 @@ def health() -> Dict[str, str]:
 
 @app.post("/")
 def respond(payload: ForwardPayload) -> Dict[str, Any]:
+    # retrieve previous context from session
+
+    # pass session context to LLM 
     answers = get_answers(task_id=payload.task_id, form_schema=payload.form_schema)
+
+    # store the request w/session id
     return answers
 
 def get_task_eval_labels(task_id: str) -> List[str]:
